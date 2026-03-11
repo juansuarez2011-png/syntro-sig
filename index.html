@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SYNTRO SIG - Ingeniería Profesional</title>
+    <style>
+        :root { --bg: #e0e5ec; --shadow: #a3b1c6; --light: #ffffff; --accent: #2e7d32; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg); margin: 0; padding: 15px; color: #444; overflow-x: hidden; }
+        .container { max-width: 480px; margin: 0 auto; }
+
+        /* Tarjetas Neumórficas 3D Asignadas */
+        .card { 
+            background: var(--bg); padding: 15px; border-radius: 25px; 
+            box-shadow: 10px 10px 25px var(--shadow), -10px -10px 25px var(--light); 
+            margin-bottom: 15px; text-align: center; overflow: hidden; /* Evita desbordes */
+            max-width: 100%; /* No supera el ancho de pantalla */
+            box-sizing: border-box; /* Incluye padding en el ancho */
+        }
+
+        /* Contenedor del Video Corregido */
+        .video-box {
+            border-radius: 18px; overflow: hidden;
+            box-shadow: inset 4px 4px 10px var(--shadow), inset -4px -4px 10px var(--light);
+            background: #fff; padding: 5px; margin: 10px 0;
+            min-height: 400px; /* Asegura espacio mientras carga */
+            box-sizing: border-box;
+            max-width: 100%; /* Ajuste al ancho móvil */
+        }
+        
+        /* Ajuste automático de Instagram */
+        .instagram-media { width: 100% !important; margin: 0 !important; }
+
+        /* Botón de WhatsApp estilo 3D */
+        .btn-wa-group {
+            display: flex; align-items: center; justify-content: center;
+            width: 100%; padding: 18px; border: none; border-radius: 20px;
+            background: #25D366; color: white; font-weight: bold; text-decoration: none;
+            box-shadow: 0 8px 15px rgba(37, 211, 102, 0.4); font-size: 0.95rem;
+            box-sizing: border-box;
+        }
+
+        /* Inputs y GPS */
+        .gps-btn { 
+            width: 100%; padding: 12px; border: none; border-radius: 15px; background: var(--bg); 
+            color: #d32f2f; font-weight: bold; box-shadow: 4px 4px 10px var(--shadow), -4px -4px 10px var(--light); 
+            cursor: pointer; margin: 10px 0; font-size: 0.85rem;
+        }
+        .gps-active { color: var(--accent) !important; box-shadow: inset 3px 3px 6px var(--shadow), inset -3px -3px 6px var(--light) !important; }
+
+        input { 
+            width: 100%; padding: 14px; border: none; border-radius: 15px; background: var(--bg); 
+            box-shadow: inset 4px 4px 8px var(--shadow), inset -4px -4px 8px var(--light); 
+            box-sizing: border-box; outline: none; margin-bottom: 10px; font-size: 15px;
+        }
+
+        .btn-send { 
+            width: 100%; padding: 18px; border: none; border-radius: 20px; 
+            background: var(--accent); color: white; font-weight: bold; font-size: 1rem;
+            box-shadow: 0 8px 15px rgba(46, 125, 50, 0.4); cursor: pointer;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <img src="https://i.postimg.cc/8Ck10bfv/syntro.png" width="100" alt="Syntro Academy">
+        <h2 style="font-size: 0.85rem; margin-top: 10px; color: var(--accent);">PRESENTACIÓN SYNTRO SIG</h2>
+        
+        <div class="video-box">
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DGd1Inoydze/" data-instgrm-version="14" style="width:100%; margin:0 auto;"></blockquote>
+        </div>
+        <p style="font-size: 0.75rem; color: #666; margin-top: -5px;">Ingeniería aplicada al campo venezolano.</p>
+    </div>
+
+    <div class="card" style="padding: 10px;">
+        <p style="margin-bottom: 10px; font-weight: bold; font-size: 0.85rem;">Únete a nuestra red de especialistas</p>
+        <a href="https://chat.whatsapp.com/TU_LINK_DE_GRUPO" class="btn-wa-group" target="_blank">
+            🟢 UNIRME AL GRUPO DE WHATSAPP
+        </a>
+    </div>
+
+    <div class="card">
+        <h3 style="margin-top:0; font-size: 0.95rem; color: var(--accent);">NUEVA VISITA TÉCNICA</h3>
+        <button id="gps-btn" class="gps-btn" onclick="activarGPS()">📍 VINCULAR GPS</button>
+        <input type="text" id="especialista" placeholder="Nombre completo">
+        <input type="text" id="finca" placeholder="Nombre de Finca / Predio">
+        <button class="btn-send" onclick="enviarAlExcel()">🚀 GUARDAR REGISTRO</button>
+    </div>
+</div>
+
+<script async src="//www.instagram.com/embed.js"></script>
+
+<script>
+    const SCRIPT_URL = "TU_URL_DE_GOOGLE_SCRIPT";
+    let ubicacionGlobal = "";
+
+    function activarGPS() {
+        const btn = document.getElementById('gps-btn');
+        btn.innerText = "⌛ LOCALIZANDO...";
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(pos => {
+                ubicacionGlobal = `https://www.google.com/maps?q=${pos.coords.latitude},${pos.coords.longitude}`;
+                btn.innerText = "✅ UBICACIÓN VINCULADA";
+                btn.classList.add('gps-active');
+            }, () => {
+                btn.innerText = "❌ GPS BLOQUEADO";
+            });
+        }
+    }
+
+    function enviarAlExcel() {
+        const d = {
+            especialista: document.getElementById('especialista').value,
+            finca: document.getElementById('finca').value,
+            ubicacion: ubicacionGlobal
+        };
+
+        if(!d.especialista || !ubicacionGlobal) return alert("⚠️ Falta nombre o GPS.");
+        
+        // Envío silencioso a Google Sheets
+        fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(d) });
+        alert("¡Registro enviado con éxito! Los datos ya están en tu hoja de cálculo.");
+        document.getElementById('finca').value = "";
+    }
+</script>
+
+</body>
+</html>
